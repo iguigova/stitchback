@@ -81,7 +81,7 @@ server sent a strong `ETag`, so a `412` also means someone wrote first.
 Either way stitchback fetches, re-merges and retries, up to three
 attempts. Each created entity is recorded the moment the server answers
 with it, under the id the server chose, so a sync that fails after a
-create does not post it again; [Limits](#limits) names the one gap.
+create does not post it again; [Edges](#edges) names the one gap.
 Afterwards a fresh `GET` becomes the new `base`.
 
 ## The theory, briefly
@@ -122,7 +122,7 @@ a lost one is expensive.
 such as Yjs are the right tool, and very large collections, which are
 merged whole on every sync.
 
-## Install
+## Use it
 
 ```sh
 npm install stitchback
@@ -182,7 +182,7 @@ const stop = autosync(db, url, { onsync: ({ data }) => render(data) });
   returns `conflict.ours` or `conflict.theirs`, the side to keep. The
   default, `keepours`, keeps ours.
 
-## Limits
+## Edges
 
 Each of these is a design choice worth knowing:
 
@@ -251,6 +251,6 @@ package to npm.
 | `src/fetch.js`        | HTTP with `ETag` and typed errors            |
 | `index.html`, `demo/` | the live demo and its in-page REST server    |
 
-## License
+## Licence
 
-[MIT](LICENSE)
+MIT. See [LICENSE](LICENSE).
