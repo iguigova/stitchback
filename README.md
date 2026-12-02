@@ -32,8 +32,8 @@ server. The server stays exactly as it is: if it speaks `GET`, `POST`,
 - **Nothing lost silently.** Edits to different fields always merge.
   There are two kinds of conflict: two different edits to one field, and
   an edit to something the other side deleted. You are told about both.
-- **Small.** Plain ES modules, no dependencies, no build step: about
-  600 lines with comments, 6.5 kB gzipped.
+- **Small.** Plain ES modules, no dependencies, no build step. The table
+  under *Development* names every module and its one job.
 
 ## How it works
 

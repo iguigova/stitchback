@@ -56,6 +56,21 @@
         <a href="https://github.com/iguigova/stitchback">How it works,
         and the code</a>.
       </p>
+      <details class="tour">
+        <summary>What it doesn't do</summary>
+        <ul>
+          <li>Two edits to the same field need a resolver. By default the
+              local edit wins, and the server's value it replaced is
+              reported.</li>
+          <li>Without strong <code>ETag</code> headers, a write that lands
+              between its last read and its own write can be overwritten.</li>
+          <li>A create cut off mid-answer can be posted again.</li>
+          <li>An array without ids merges as one value.</li>
+          <li>It isn't for real-time co-editing of the same text, or for very
+              large collections, which are merged whole on every sync.</li>
+        </ul>
+      </details>
+      <p><a href="/">Ilka Guigova</a></p>
     </footer>
 
     <script type="module" src="demo/index.js"></script>
