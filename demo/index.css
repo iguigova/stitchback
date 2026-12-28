@@ -9,7 +9,6 @@
 :root {
     --page: var(--bg);
     --card: var(--panel);
-    --line: light-dark(#767676, #8a8a8a);
     --accent: var(--link);
     --offline: var(--muted);
     --offline-soft: light-dark(#ececec, #222222);
