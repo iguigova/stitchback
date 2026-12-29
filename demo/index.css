@@ -2,7 +2,7 @@
    site that is the hub's file, and on the machine ~/src/oceanhue/brand.css, a
    symlink to it. It is imported into a layer, so every rule below wins over
    it. This file adds only what a demo needs beyond it: the device states, the
-   server pane and the layout of the stage. A colour that differs by theme is
+   server pane and the layout of the devices. A colour that differs by theme is
    light-dark(light, dark), which follows the theme brand.css sets. */
 @import url("../../brand.css") layer(brand);
 
@@ -11,7 +11,7 @@
     --card: var(--panel);
     --accent: var(--link);
     --offline: var(--muted);
-    --offline-soft: light-dark(#ececec, #222222);
+    --offline-soft: light-dark(#ececec, #35312e);
     --alert: var(--bad);
     --alert-soft: light-dark(#fdeaea, #3b1c1f);
     --server: light-dark(#111111, #000000);
@@ -40,56 +40,23 @@ body {
     outline-offset: 2px;
 }
 
-/* --- intro and outro ---------------------------------------------------- */
+/* --- outro -------------------------------------------------------------- */
 
-.intro, .outro {
-    max-width: 46rem;
-    margin: 0 auto;
-    padding: 2rem 1rem 1rem;
+.outro h2 {
+    font-size: 1.2em;
+    margin-top: 2rem;
 }
 
-.intro header {
-    margin-bottom: 1rem;
-}
+/* --- the devices -------------------------------------------------------- */
 
-.tour {
-    margin-top: 1rem;
-    padding: 0.75rem 1rem;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    background: var(--card);
-}
-
-.tour summary {
-    min-height: 44px;
-    display: flex;
-    align-items: center;
-    font-weight: 700;
-    cursor: pointer;
-}
-
-.tour ol {
-    margin: 0.25rem 0 0.5rem;
-    padding-left: 1.25rem;
-}
-
-.outro {
-    padding-bottom: 3rem;
-    color: var(--muted);
-}
-
-/* --- the stage ---------------------------------------------------------- */
-
-.stage {
+.devices {
     display: grid;
     gap: var(--gap);
-    max-width: 90rem;
-    margin: 0 auto;
-    padding: 1rem;
+    margin-bottom: 2rem;
 }
 
 @media (min-width: 64rem) {
-    .stage {
+    .devices {
         grid-template-columns: 1fr 1.1fr 1fr;
         align-items: start;
     }
@@ -103,12 +70,12 @@ body {
     min-width: 0;
 }
 
-h2 {
+:is(.device, .server) h2 {
     margin: 0;
     font-size: 1.25rem;
 }
 
-h3 {
+:is(.device, .server) h3 {
     margin: 1.25rem 0 0.5rem;
     font-size: 1rem;
 }

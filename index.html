@@ -12,66 +12,49 @@
     <script src="../analytics.js"></script>
   </head>
   <body>
-    <div class="intro">
+    <div class="wrap spread">
       <header>
         <div>
           <h1>stitchback</h1>
-          <p class="tag">Offline-first for the REST API you already have.</p>
+          <p class="tag">Offline-first for the REST API you already have. Two devices, one plain server, and every edit survives, field by field.</p>
         </div>
       </header>
-      <p>
-        Two devices share one plain REST server. Take one offline, edit on
-        both, and bring it back: every edit survives, field by field. Only
-        two different edits to the same field are a conflict, and
-        stitchback tells you which.
-      </p>
-      <details class="tour" open>
-        <summary>Try this</summary>
-        <ol>
-          <li>Switch <strong>Grace's phone</strong> offline.</li>
-          <li>On the phone, change the title of the first post. On Ada's
-              laptop, change its author.</li>
-          <li>Switch the phone back online. The post has both edits.</li>
-          <li>Take the phone offline again and change the <em>same</em>
-              title on both devices. Going online reports the
-              conflict.</li>
+      <main>
+      <section class="stage" aria-labelledby="try-title">
+        <h2 class="sr" id="try-title">Try this</h2>
+        <ol class="steps">
+          <li><h3>Go offline</h3><p>Switch <strong>Grace’s phone</strong> off.</p></li>
+          <li><h3>Edit on both</h3><p>On the phone, change the first post’s title. On Ada’s laptop, change its author.</p></li>
+          <li><h3>Come back</h3><p>Switch the phone on. The post has both edits.</p></li>
+          <li><h3>Now disagree</h3><p>Go offline and change the <em>same</em> title on both. Going online reports the conflict.</p></li>
         </ol>
-      </details>
-    </div>
-
-    <main class="stage">
+      </section>
+      <div class="devices">
       <section id="laptop" class="device" aria-labelledby="laptop-name">
       </section>
       <section id="server" class="server" aria-labelledby="server-name">
       </section>
       <section id="phone" class="device" aria-labelledby="phone-name">
       </section>
-    </main>
+      </div>
+      </main>
 
-    <footer class="outro">
-      <button id="reset" type="button">Start over</button>
-      <p>
-        Each device keeps its copy in its own IndexedDB database, so a
-        reload keeps your offline edits.
-        <a href="https://github.com/iguigova/stitchback">How it works,
-        and the code</a>.
-      </p>
-      <details class="tour">
-        <summary>What it doesn't do</summary>
-        <ul>
-          <li>Two edits to the same field need a resolver. By default the
-              local edit wins, and the server's value it replaced is
-              reported.</li>
-          <li>Without strong <code>ETag</code> headers, a write that lands
-              between its last read and its own write can be overwritten.</li>
-          <li>A create cut off mid-answer can be posted again.</li>
-          <li>An array without ids merges as one value.</li>
-          <li>It isn't for real-time co-editing of the same text, or for very
-              large collections, which are merged whole on every sync.</li>
-        </ul>
-      </details>
-      <p><a href="/">Ilka Guigova</a></p>
-    </footer>
+      <footer class="outro">
+        <button id="reset" type="button">Start over</button>
+        <p>Each device keeps its copy in its own IndexedDB database, so a reload keeps your offline edits.
+          <a href="https://github.com/iguigova/stitchback">How it works, and the code</a>.</p>
+        <h2>What it doesn’t do</h2>
+        <div class="captions">
+          <div><h3>Choose for you</h3><p>Two edits to the same field need a resolver. By default the local edit wins, and the server’s value it replaced is reported.</p></div>
+          <div><h3>Lock the server</h3><p>Without strong <code>ETag</code> headers, a write that lands between its last read and its own write can be overwritten.</p></div>
+          <div><h3>Post exactly once</h3><p>A create cut off mid-answer can be posted again.</p></div>
+          <div><h3>Merge every list</h3><p>An array without ids merges as one value.</p></div>
+          <div><h3>Replace co-editing</h3><p>It isn’t for typing in the same text at once, or for very large collections, which are merged whole on every sync.</p></div>
+        </div>
+        <div class="line"><a href="/">Ilka Guigova</a> · <a href="https://github.com/iguigova/stitchback">github.com/iguigova/stitchback</a></div>
+        <div class="band" aria-hidden="true"></div>
+      </footer>
+    </div>
 
     <script type="module" src="demo/index.js"></script>
   </body>
