@@ -223,7 +223,9 @@ function devicehead(device) {
 function status(device, doc) {
     const waiting = doc === undefined ? 0 : unsynced(doc);
     const text = device.note || statustext(device.online, waiting);
-    return el("p", { class: "status", role: "status" }, text);
+    const synced = device.online && waiting === 0 && !device.note;
+    const look = synced ? "status synced" : "status";
+    return el("p", { class: look, role: "status" }, text);
 }
 
 function statustext(online, waiting) {

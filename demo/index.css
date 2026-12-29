@@ -18,8 +18,7 @@
     --server-ink: #f2f2f2;
     --server-muted: #a3a3a3;
     --server-line: #333333;
-    --server-ok: #ff9640;
-    --server-bad: #ffa4a8;
+    --server-accent: #ff9640;
     --focus: var(--link);
     --radius: 0.75rem;
     --gap: 1rem;
@@ -209,6 +208,10 @@ button:not(.theme-switch):active {
     color: var(--accent);
 }
 
+.status.synced {
+    color: var(--good);
+}
+
 .device:has(input[data-action="online"]:not(:checked)) .status {
     color: var(--offline);
 }
@@ -303,6 +306,7 @@ button:not(.theme-switch):active {
 /* --- the server --------------------------------------------------------- */
 
 .server {
+    color-scheme: dark;
     background: var(--server);
     color: var(--server-ink);
     border: 1px solid var(--server-line);
@@ -314,7 +318,7 @@ button:not(.theme-switch):active {
 }
 
 .server > h2 {
-    color: var(--server-ok);
+    color: var(--server-accent);
     border-color: var(--server-line);
 }
 
@@ -367,11 +371,11 @@ button:not(.theme-switch):active {
 }
 
 .log .ok .code {
-    color: var(--server-ok);
+    color: var(--good);
 }
 
 .log .bad .code {
-    color: var(--server-bad);
+    color: var(--bad);
 }
 
 .log-empty {
@@ -388,7 +392,7 @@ button:not(.theme-switch):active {
     display: block;
     font-size: 2.5rem;
     line-height: 1.1;
-    color: var(--server-ok);
+    color: var(--server-accent);
 }
 
 @keyframes arrive {
