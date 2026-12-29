@@ -12,7 +12,7 @@
     --accent: var(--link);
     --offline: var(--muted);
     --offline-soft: light-dark(#ececec, #222222);
-    --alert: light-dark(#b91c1c, #ff9a9f);
+    --alert: var(--bad);
     --alert-soft: light-dark(#fdeaea, #3b1c1f);
     --server: light-dark(#111111, #000000);
     --server-ink: #f2f2f2;
@@ -128,18 +128,7 @@ h3 {
 
 /* The demo's buttons; brand.css draws the site's theme switch. */
 button:not(.theme-switch) {
-    min-height: 44px;
     padding: 0.5rem 1rem;
-    border: 1px solid var(--line);
-    border-radius: 0.5rem;
-    background: var(--card);
-    color: var(--ink);
-    font: inherit;
-    cursor: pointer;
-}
-
-button:not(.theme-switch):hover {
-    border-color: var(--ink);
 }
 
 button:not(.theme-switch):active {
